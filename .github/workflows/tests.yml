@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit, edge-case and end-to-end tests
+        run: python -m pytest -q
+      - name: Run the demo checks
+        # the demo data has planted problems, so dqcheck exits 1 on purpose; keep the report
+        run: |
+          python examples/billing/make_demo_data.py
+          python -m dqcheck run examples/billing/checks.yml --out demo-report || test $? -eq 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-report
+          path: demo-report/

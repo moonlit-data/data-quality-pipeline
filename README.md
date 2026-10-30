@@ -1,6 +1,8 @@
 # Automated Data Quality Pipeline
 
-**Python · SQL (DuckDB) · automated testing**
+[![tests](https://github.com/moonlit-data/data-quality-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/moonlit-data/data-quality-pipeline/actions/workflows/tests.yml)
+
+**Python · SQL (DuckDB) · automated testing · CI**
 
 `dqcheck` runs data quality checks on CSV or Parquet files from a short YAML file and writes a report
 (Markdown, HTML, JSON). It finds duplicate transactions, missing fields, values outside allowed ranges or
@@ -97,7 +99,7 @@ checks.yml --> config.py: validate everything first, list every problem at once
 
 ## Tests
 
-`python -m pytest` - 42 tests:
+`python -m pytest` - 42 tests, run on every push by [GitHub Actions](.github/workflows/tests.yml):
 
 - **Unit and boundary tests for every check** ([`tests/test_checks.py`](tests/test_checks.py)): NULL and
   blank handling, composite keys, case sensitivity, inclusive and exclusive bounds, a difference exactly
